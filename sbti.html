@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SBTi 目標設定與評估｜Hsinchu Pass</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+<body>
+  <div class="page">
+    <header class="navbar sub-nav">
+      <div class="nav-left">
+        <div class="logo-mark">HC</div>
+        <div class="logo-text">
+          <a href="index.html" class="logo-title link-reset">Hsinchu Pass</a>
+          <span class="logo-sub">SBTi 目標路徑設定</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="digital.html">返回試點登入</a>
+        <a href="index.html#services">回首頁</a>
+      </nav>
+    </header>
+
+    <main class="sub-main">
+      <section class="band band-tight sbti-hero">
+        <div class="section-header" data-animate>
+          <h2>SBTi 目標路徑設定與 CDP 評分預覽</h2>
+          <p>按照科學基礎減量目標倡議（SBTi）的架構，填寫企業的減碳目標與基準數據，系統會給出依照 CDP 問卷邏輯整理的概略評估分數。</p>
+        </div>
+
+        <div class="stepper" data-animate>
+          <div class="step done">
+            <span class="bubble">1</span>
+            <div class="meta">
+              <strong>選擇目標路徑</strong>
+              <span>SBTi 科學基礎減量</span>
+            </div>
+          </div>
+          <div class="step active">
+            <span class="bubble">2</span>
+            <div class="meta">
+              <strong>填寫 SBTi 目標</strong>
+              <span>基準年、目標年、涵蓋範疇</span>
+            </div>
+          </div>
+          <div class="step">
+            <span class="bubble">3</span>
+            <div class="meta">
+              <strong>提交並取得評估</strong>
+              <span>CDP 樣式分數與建議</span>
+            </div>
+          </div>
+        </div>
+
+        <section class="sbti-grid">
+          <form id="sbtiForm" class="panel sbti-panel" data-animate>
+            <h3><i class="ri-road-map-line"></i> 1. 目標摘要</h3>
+            <p class="panel-desc">先描述你想設定的 SBTi 目標：基準年、目標年、溫度對齊程度與涵蓋的排放範疇。</p>
+
+            <div class="sbti-fields">
+              <div class="field">
+                <span>基準年（Baseline year）</span>
+                <input type="number" name="baselineYear" min="1990" max="2100" placeholder="例如 2020" required />
+              </div>
+              <div class="field">
+                <span>近程目標年（Near-term target year）</span>
+                <input type="number" name="targetYear" min="2025" max="2050" placeholder="例如 2030" required />
+              </div>
+              <div class="field">
+                <span>與溫升對齊目標（Temperature goal）</span>
+                <select name="tempGoal" required>
+                  <option value="">請選擇</option>
+                  <option value="1.5">1.5°C 路徑</option>
+                  <option value="wb2">遠低於 2°C（well-below 2°C）</option>
+                  <option value="2">2°C 以上 / 尚未明確對齊</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>目標型態</span>
+                <select name="targetType">
+                  <option value="absolute">絕對減量目標（Absolute）</option>
+                  <option value="intensity">強度目標（Intensity，例如 tCO₂e / 產值）</option>
+                  <option value="mixed">混合型（部分絕對、部分強度）</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>相較基準年預計減少比例</span>
+                <input type="number" name="reductionPercent" min="0" max="100" placeholder="例如 50 代表減碳 50%" required />
+              </div>
+              <div class="field field-checkboxes">
+                <span>目標涵蓋範疇（Scopes covered）</span>
+                <label><input type="checkbox" name="scope" value="1" checked /> Scope 1</label>
+                <label><input type="checkbox" name="scope" value="2" checked /> Scope 2</label>
+                <label><input type="checkbox" name="scope" value="3" /> Scope 3</label>
+              </div>
+            </div>
+
+            <h3><i class="ri-database-2-line"></i> 2. 排放基準數據</h3>
+            <p class="panel-desc">輸入基準年的排放量，作為評估目標強度與涵蓋程度的基礎。</p>
+
+            <div class="sbti-fields">
+              <div class="field">
+                <span>Scope 1 基準排放量（tCO₂e）</span>
+                <input type="number" name="s1" min="0" step="0.01" placeholder="例如 12000" required />
+              </div>
+              <div class="field">
+                <span>Scope 2 基準排放量（tCO₂e）</span>
+                <input type="number" name="s2" min="0" step="0.01" placeholder="例如 8000" required />
+              </div>
+              <div class="field">
+                <span>Scope 3 基準排放量（tCO₂e，如有）</span>
+                <input type="number" name="s3" min="0" step="0.01" placeholder="例如 30000，若尚未盤查可留空" />
+              </div>
+              <div class="field">
+                <span>Scope 3 涵蓋比例（%，若有設定目標）</span>
+                <input type="number" name="s3Coverage" min="0" max="100" placeholder="例如 67，代表涵蓋 67% 以上的類別" />
+              </div>
+            </div>
+
+            <h3><i class="ri-team-line"></i> 3. 治理與執行</h3>
+            <p class="panel-desc">簡單描述目標是否已納入公司治理與執行機制，這些也是 CDP 評分時會考慮的面向。</p>
+
+            <div class="sbti-fields">
+              <div class="field">
+                <span>董事會是否定期監督氣候相關議題？</span>
+                <select name="boardOversight">
+                  <option value="no">尚未建立</option>
+                  <option value="planned">規劃中 / 非正式</option>
+                  <option value="yes">是，已有明確機制</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>是否導入內部碳定價（Internal carbon price）？</span>
+                <select name="carbonPrice">
+                  <option value="no">尚未導入</option>
+                  <option value="pilot">試點中 / 部分部門</option>
+                  <option value="yes">是，已導入並用於決策</option>
+                </select>
+              </div>
+              <div class="field">
+                <span>關鍵行動計畫摘要（例如能源效率、再生能源、供應鏈合作）</span>
+                <textarea name="actionPlan" rows="3" placeholder="簡要描述公司為達成目標的 2-3 項關鍵行動。"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn primary full sbti-submit">
+              <i class="ri-send-plane-2-line"></i>
+              繳交並取得 CDP 樣式評估
+            </button>
+          </form>
+
+          <aside id="sbtiResult" class="panel sbti-result" data-animate>
+            <h3><i class="ri-bar-chart-2-line"></i> 評估結果預覽</h3>
+            <p class="panel-desc">填寫完左側欄位後，點選「繳交並取得評估」，系統會以簡化邏輯推估一個接近 CDP 問卷精神的分數與等級，僅供內部討論與教育使用。</p>
+
+            <div class="score-card">
+              <div class="score-main">
+                <span class="score-label">模擬 CDP 評分</span>
+                <div class="score-value">
+                  <strong id="scoreGrade">—</strong>
+                  <span id="scoreNumeric">尚未評估</span>
+                </div>
+              </div>
+              <div class="score-meter">
+                <div class="score-fill" id="scoreFill" style="width: 0%;"></div>
+              </div>
+              <p class="score-hint" id="scoreHint">完成表單後即可看到評估結果與建議。</p>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn primary" id="contactBtn">
+                <i class="ri-message-3-line"></i>
+                聯絡專員諮詢
+              </button>
+              <button type="button" class="btn ghost" id="detailBtn">
+                <i class="ri-file-list-3-line"></i>
+                查看更詳細評估說明
+              </button>
+            </div>
+
+            <div id="detailSection" class="detail-section hidden">
+              <h4>評估邏輯（簡化版本）</h4>
+              <ul>
+                <li>目標若對齊 1.5°C 並涵蓋 Scope 1 + 2，會有較高分數。</li>
+                <li>Scope 3 若涵蓋超過約 67% 並設定目標，可以顯著提升評分。</li>
+                <li>減量幅度越接近 SBTi 推薦路徑（例如 2030 年前減碳 50% 以上），分數越高。</li>
+                <li>董事會監督、內部碳價與具體行動計畫，會加分治理與策略相關指標。</li>
+              </ul>
+              <p class="note">
+                ⚠️ 注意：此評分僅為教學與內部討論用途，並非正式 SBTi 核准或 CDP 公開評等，不應直接用於對外揭露。
+              </p>
+            </div>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Hsinchu Pass · SBTi Target Lab</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

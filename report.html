@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CDP 樣式報告與模擬評分｜Hsinchu Pass</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+<body>
+  <div class="page" id="reportPage">
+    <header class="navbar sub-nav">
+      <div class="nav-left">
+        <div class="logo-mark">HC</div>
+        <div class="logo-text">
+          <a href="index.html" class="logo-title link-reset">Hsinchu Pass</a>
+          <span class="logo-sub">CDP 模擬報告</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="identity.html">返回角色選擇</a>
+        <a href="index.html#services">回首頁</a>
+      </nav>
+    </header>
+
+    <main class="sub-main">
+      <section class="band band-tight">
+        <div class="section-header" data-animate>
+          <h2>CDP 樣式報告與模擬評分</h2>
+          <p>以下內容是根據企業端填寫的 SBTi 目標與盤查人員輸入的 GRI 305 資料，由系統在本機端整合出的示意報告。</p>
+        </div>
+
+        <div class="report-layout">
+          <div class="panel report-summary" data-animate>
+            <h3><i class="ri-stack-line"></i> 報告摘要</h3>
+            <p id="summaryCompany">載入中...</p>
+            <p id="summarySBTi"></p>
+            <p id="summaryGRI"></p>
+
+            <div class="gri-section-title" style="margin-top: 16px;">核心構面概覽</div>
+            <div class="dimension-grid">
+              <div class="dimension-card">
+                <h3>治理（Governance）</h3>
+                <p id="dimensionGov"></p>
+              </div>
+              <div class="dimension-card">
+                <h3>目標與轉型（Targets &amp; Transition）</h3>
+                <p id="dimensionTarget"></p>
+              </div>
+              <div class="dimension-card">
+                <h3>排放表現（Emissions &amp; Performance）</h3>
+                <p id="dimensionPerf"></p>
+              </div>
+            </div>
+
+            <p class="report-empty" id="reportNote"></p>
+          </div>
+
+          <aside class="panel sbti-result" data-animate>
+            <h3><i class="ri-bar-chart-2-line"></i> 模擬 CDP 總分</h3>
+            <p class="panel-desc">
+              下方分數綜合考量：SBTi 目標強度、GRI 排放與減量表現，以及基本治理機制。此為簡化邏輯，不代表正式評等。
+            </p>
+
+            <div class="score-card">
+              <div class="score-main">
+                <span class="score-label">CDP 模擬等級</span>
+                <div class="score-value">
+                  <strong id="scoreGrade">—</strong>
+                  <span id="scoreNumeric">尚未計算</span>
+                </div>
+              </div>
+              <div class="score-meter">
+                <div class="score-fill" id="scoreFill" style="width: 0%;"></div>
+              </div>
+              <p class="score-hint" id="scoreHint">完成 SBTi 與 GRI 輸入後，系統會在這裡顯示模擬評分與建議。</p>
+            </div>
+
+            <div class="result-actions">
+              <button type="button" class="btn primary" id="contactBtn">
+                <i class="ri-message-3-line"></i>
+                聯絡專員諮詢
+              </button>
+              <button type="button" class="btn ghost" id="detailBtn">
+                <i class="ri-file-list-3-line"></i>
+                查看更詳細資訊
+              </button>
+            </div>
+
+            <div id="detailSection" class="detail-section hidden">
+              <h4>評估邏輯（高度簡化版）</h4>
+              <ul>
+                <li>以 SBTi 頁面的目標評分作為基礎，再依照 GRI 305-5 實際減量幅度調整。</li>
+                <li>若企業實際減量與 SBTi 宣稱目標接近，CDP 模擬分數會顯著提高。</li>
+                <li>涵蓋營運比例越高（coverage 越接近 100%），代表盤查成熟度較佳。</li>
+                <li>若排放尚在上升或 coverage 過低，則會降低「排放表現」與「風險管理」相關得分。</li>
+              </ul>
+              <p class="note">
+                ⚠️ 再次提醒：這只是示意性模型，適合用於課程、內部工作坊與情境討論，並不能取代正式的 SBTi 審查或 CDP 評等。
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Hsinchu Pass · CDP Lab</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

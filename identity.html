@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>選擇你的角色｜Hsinchu Pass</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+<body>
+  <div class="page">
+    <header class="navbar sub-nav">
+      <div class="nav-left">
+        <div class="logo-mark">HC</div>
+        <div class="logo-text">
+          <a href="index.html" class="logo-title link-reset">Hsinchu Pass</a>
+          <span class="logo-sub">試點夥伴專區</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="digital.html">返回登入</a>
+        <a href="index.html#services">回首頁</a>
+      </nav>
+    </header>
+
+    <main class="sub-main">
+      <section class="band band-tight identity-section">
+        <div class="identity-header" data-animate>
+          <h2>請選擇你的角色</h2>
+          <p>我們會依照你的身分給出不同介面與工具，讓企業端與盤查端可以在同一個平台協作。</p>
+        </div>
+
+        <div class="identity-grid" data-animate>
+          <div class="card identity-card" data-identity="company">
+            <div class="card-icon icon-blue">
+              <i class="ri-building-4-line"></i>
+            </div>
+            <h3>公司 / 機構</h3>
+            <p class="identity-tag">設定 SBTi 減量目標、了解碳風險與國際規範對接。</p>
+            <ul class="card-list">
+              <li>設定 1.5°C 或 well-below 2°C 目標</li>
+              <li>輸入 Scope 1 / 2 / 3 基準值與減量幅度</li>
+              <li>取得初步 SBTi 與 CDP 模擬評估</li>
+            </ul>
+            <div class="gri-section-title">企業規模（年營收）</div>
+            <div class="chip-row" id="companySizeRow">
+              <button type="button" class="chip company-size-chip" data-size="large">100 億以上</button>
+              <button type="button" class="chip company-size-chip" data-size="mid">100 ~ 50 億</button>
+              <button type="button" class="chip company-size-chip" data-size="small">50 億以下</button>
+            </div>
+          </div>
+
+          <div class="card identity-card" data-identity="auditor">
+            <div class="card-icon icon-green">
+              <i class="ri-user-settings-line"></i>
+            </div>
+            <h3>盤查人員 / 顧問</h3>
+            <p class="identity-tag">輸入 GRI 305 相關資訊，結合企業 SBTi 目標，產出模擬 CDP 報告。</p>
+            <ul class="card-list">
+              <li>填寫 GRI 305-1 / 2 / 3 / 4 / 5 精簡欄位</li>
+              <li>與企業端 SBTi 目標自動比對</li>
+              <li>產出 CDP 樣式報告與模擬評分</li>
+            </ul>
+          </div>
+        </div>
+
+        <button id="identityContinue" class="btn primary" data-animate>
+          <i class="ri-arrow-right-line"></i>
+          確認並前往下一步
+        </button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Hsinchu Pass · Pilot Space</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

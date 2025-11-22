@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRI 305 盤查輸入｜Hsinchu Pass</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+<body>
+  <div class="page">
+    <header class="navbar sub-nav">
+      <div class="nav-left">
+        <div class="logo-mark">HC</div>
+        <div class="logo-text">
+          <a href="index.html" class="logo-title link-reset">Hsinchu Pass</a>
+          <span class="logo-sub">GRI 盤查輸入</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="identity.html">返回角色選擇</a>
+        <a href="index.html#services">回首頁</a>
+      </nav>
+    </header>
+
+    <main class="sub-main">
+      <section class="hero hero-sub">
+        <div class="hero-content" data-animate>
+          <h1>GRI 305 盤查摘要輸入</h1>
+          <p class="hero-lead">
+            本頁提供給協助企業進行碳盤查的專業人員，輸入與 GRI 305（溫室氣體排放）相關的核心資訊，
+            之後系統會結合企業端的 SBTi 目標，產出 CDP 樣式的報告與模擬評分。
+          </p>
+        </div>
+        <div class="hero-visual hero-visual-compact" data-animate>
+          <div class="pill-row align-right">
+            <span><i class="ri-file-chart-line"></i> GRI 305-1 / 2 / 3 / 4 / 5</span>
+            <span><i class="ri-team-line"></i> 與企業端 SBTi 串接</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band-tight">
+        <div class="gri-grid">
+          <form id="griForm" class="panel gri-panel" data-animate>
+            <h2><i class="ri-clipboard-line"></i> 1. 組織與報導範圍</h2>
+            <p class="panel-desc gri-note">
+              以下欄位對應 GRI 305 相關指標的「範疇說明」，格式經過簡化，方便示意與教學使用。
+            </p>
+
+            <div class="gri-fields">
+              <label class="field">
+                <span>企業 / 組織名稱</span>
+                <input type="text" name="companyName" placeholder="例如：Hsinchu Example Corp." />
+              </label>
+              <label class="field">
+                <span>報導年度（Reporting year）</span>
+                <input type="number" name="reportingYear" min="2000" max="2100" placeholder="例如 2024" />
+              </label>
+              <label class="field">
+                <span>組織邊界（Organizational boundary）</span>
+                <input type="text" name="boundary" placeholder="例如：合併財報範圍 / 特定營運據點" />
+              </label>
+              <label class="field">
+                <span>涵蓋營運比例（%）</span>
+                <input type="number" name="coveragePercent" min="0" max="100" placeholder="例如 95 代表涵蓋 95% 排放" />
+              </label>
+            </div>
+
+            <h2 class="gri-section-title">2. 排放量（GRI 305-1 / 2 / 3）</h2>
+            <div class="gri-fields">
+              <label class="field">
+                <span>305-1 直接排放（Scope 1，tCO₂e）</span>
+                <input type="number" name="g3051" min="0" step="0.01" placeholder="例如 12000" />
+              </label>
+              <label class="field">
+                <span>305-2 能源間接排放（Scope 2，tCO₂e）</span>
+                <input type="number" name="g3052" min="0" step="0.01" placeholder="例如 8000" />
+              </label>
+              <label class="field">
+                <span>305-3 其他間接排放（Scope 3，tCO₂e）</span>
+                <input type="number" name="g3053" min="0" step="0.01" placeholder="例如 30000，如尚未盤查可留空" />
+              </label>
+              <label class="field">
+                <span>是否包含雙重計算的說明（若有）</span>
+                <input type="text" name="doubleCountNote" placeholder="選填，簡要說明排除雙重計算的方法" />
+              </label>
+            </div>
+
+            <h2 class="gri-section-title">3. 減量與強度（GRI 305-4 / 305-5）</h2>
+            <div class="gri-fields">
+              <label class="field">
+                <span>基準年（Base year）</span>
+                <input type="number" name="baseYear" min="1990" max="2100" placeholder="例如 2020" />
+              </label>
+              <label class="field">
+                <span>基準年總排放量（tCO₂e）</span>
+                <input type="number" name="baseEmissions" min="0" step="0.01" placeholder="例如 50000" />
+              </label>
+              <label class="field">
+                <span>本年度（Current year）</span>
+                <input type="number" name="currentYear" min="1990" max="2100" placeholder="例如 2024" />
+              </label>
+              <label class="field">
+                <span>本年度總排放量（tCO₂e）</span>
+                <input type="number" name="currentEmissions" min="0" step="0.01" placeholder="例如 38000" />
+              </label>
+              <label class="field">
+                <span>基準年排放強度（例如 tCO₂e / 百萬營收）</span>
+                <input type="number" name="baseIntensity" min="0" step="0.0001" placeholder="例如 12.3" />
+              </label>
+              <label class="field">
+                <span>本年度排放強度</span>
+                <input type="number" name="currentIntensity" min="0" step="0.0001" placeholder="例如 8.7" />
+              </label>
+              <label class="field">
+                <span>主要減量措施摘要（GRI 305-5）</span>
+                <textarea name="reductionActions" rows="3" placeholder="例如：設備汰換、再生能源購電、運輸優化等"></textarea>
+              </label>
+            </div>
+
+            <button type="submit" class="btn primary full">
+              <i class="ri-send-plane-2-line"></i>
+              繳交並產出 CDP 樣式報告
+            </button>
+          </form>
+
+          <aside class="panel gri-panel" data-animate>
+            <h2><i class="ri-file-list-3-line"></i> 這份資料會怎麼被使用？</h2>
+            <p class="panel-desc">
+              本頁輸入的資訊會存放在瀏覽器端，用來與企業在 SBTi 介面填寫的目標做比對，
+              產生一份「模擬 CDP 測驗卷」報告與簡化分數。所有計算邏輯僅供教學與內部討論，並非正式評等。
+            </p>
+            <ul class="info-list compact">
+              <li><strong>GRI ↔ SBTi 對照：</strong> 檢查實際減量幅度是否支撐宣稱的科學基礎目標。</li>
+              <li><strong>GRI ↔ CDP：</strong> 將排放與減量資訊重新排列，貼近 CDP 問卷的段落架構。</li>
+              <li><strong>情境討論：</strong> 協助公司與顧問在會議裡快速看見缺口與下一步優先順序。</li>
+            </ul>
+            <p class="gri-note">
+              ⚠️ 本系統不會自動對外送出任何資料，僅作為示範與教學用途。若要進行正式盤查或對外揭露，
+              仍需依照 GRI / SBTi / CDP 的官方流程辦理。
+            </p>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Hsinchu Pass · GRI Lab</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

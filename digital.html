@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>試點夥伴登入｜Hsinchu Pass</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
+</head>
+<body>
+  <div class="page">
+    <header class="navbar sub-nav">
+      <div class="nav-left">
+        <div class="logo-mark">HC</div>
+        <div class="logo-text">
+          <a href="index.html" class="logo-title link-reset">Hsinchu Pass</a>
+          <span class="logo-sub">試點夥伴專區</span>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html#services">返回首頁</a>
+      </nav>
+    </header>
+
+    <main class="sub-main">
+      <section class="hero hero-sub">
+        <div class="hero-content" data-animate>
+          <h1>試點夥伴登入</h1>
+          <p class="hero-lead">
+            這裡是企業與組織的實驗場：你可以上傳盤查資料、試算碳費，
+            也可以把新竹當成未來城市治理的「測試網」。
+          </p>
+        </div>
+        <div class="hero-visual hero-visual-compact" data-animate>
+          <div class="pill-row align-right">
+            <span><i class="ri-building-4-line"></i> 企業 / 校園 / 機構</span>
+            <span><i class="ri-shield-keyhole-line"></i> OAuth / SSO 登入預留</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="sub-layout">
+        <div class="panel panel-form" data-animate>
+          <h2><i class="ri-login-circle-line"></i> Demo 登入表單</h2>
+          <p class="panel-desc">
+            目前僅為前端展示版，你可以在這裡模擬登入流程，未來可串接實際 OAuth 或政府 SSO。
+          </p>
+          <form class="form">
+            <label class="field">
+              <span>電子郵件</span>
+              <input type="email" placeholder="name@company.com" />
+            </label>
+            <label class="field">
+              <span>密碼</span>
+              <input type="password" placeholder="至少 8 碼英數組合" />
+            </label>
+            <label class="field inline">
+              <input type="checkbox" />
+              <span>記住這台裝置</span>
+            </label>
+            <button type="button" class="btn primary full js-login-btn">
+              <i class="ri-door-open-line"></i>
+              登入試點環境
+            </button>
+            <p class="form-hint">
+              還沒有帳號？這裡可以放「申請成為試點夥伴」連結或表單。
+            </p>
+          </form>
+        </div>
+
+        <div class="panel panel-info" data-animate>
+          <h2><i class="ri-dashboard-2-line"></i> 登入之後，你可以做什麼？</h2>
+          <ul class="info-list">
+            <li>
+              <strong>快速填報 GHG 盤查資料</strong>
+              <p>依照 ISO 14064 架構拆成步驟表單，支援 Scope 1 / 2 / 3。未來可直接串接你們既有的電力、油耗或 ERP 系統。</p>
+            </li>
+            <li>
+              <strong>一鍵產出報表草稿</strong>
+              <p>平台協助整理盤查邊界、方法學與結果，作為對外報告或查驗機構的初稿。</p>
+            </li>
+            <li>
+              <strong>模擬碳費與 CBAM 影響</strong>
+              <p>輸入不同的碳價情境，看到各廠區與產品線可能面臨的成本變化，作為投資與減碳決策參考。</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span class="footer-brand">Hsinchu Pass · Pilot Space</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
